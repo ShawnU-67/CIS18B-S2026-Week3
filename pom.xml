@@ -40,6 +40,14 @@
 
 </dependency>
 
+    <!-- JUnit Platform Suite for test suites -->
+    <dependency>
+        <groupId>org.junit.platform</groupId>
+        <artifactId>junit-platform-suite</artifactId>
+        <version>1.10.0</version>
+        <scope>test</scope>
+    </dependency>
+
 </dependencies>
     <build>    
         <plugins>

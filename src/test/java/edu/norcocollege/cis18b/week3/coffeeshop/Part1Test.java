@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import edu.norcocollege.cis18b.week3.coffeeshop.grading.Points;
 import edu.norcocollege.cis18b.week3.coffeeshop.grading.ScoreExtension;
+import org.junit.jupiter.api.extension.ExtendWith;
 
 @Points(2)
 @ExtendWith(ScoreExtension.class)

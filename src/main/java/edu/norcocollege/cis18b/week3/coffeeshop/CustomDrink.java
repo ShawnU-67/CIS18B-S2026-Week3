@@ -1,6 +1,7 @@
 package edu.norcocollege.cis18b.week3.coffeeshop;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -27,19 +28,23 @@ public class CustomDrink extends Beverage {
 
     @Override
     public BigDecimal getPrice() {
-        BigDecimal price = new BigDecimal("4.25");
-
+        // Base price with size multiplier
+        BigDecimal basePrice = new BigDecimal("4.25").multiply(sizeMultiplier());
+        
+        // Add extra charges (not multiplied by size)
+        BigDecimal extras_price = BigDecimal.ZERO;
+        
         if (espressoShots > 1) {
-            price = price.add(new BigDecimal("0.75").multiply(new BigDecimal(espressoShots - 1)));
+            extras_price = extras_price.add(new BigDecimal("0.75").multiply(new BigDecimal(espressoShots - 1)));
         }
 
         if (syrup != Syrup.NONE) {
-            price = price.add(new BigDecimal("0.50"));
+            extras_price = extras_price.add(new BigDecimal("0.50"));
         }
 
-        price = price.add(new BigDecimal("0.25").multiply(new BigDecimal(extras.size())));
+        extras_price = extras_price.add(new BigDecimal("0.25").multiply(new BigDecimal(extras.size())));
 
-        return price.multiply(sizeMultiplier());
+        return basePrice.add(extras_price).setScale(2, RoundingMode.HALF_UP);
     }
 
     public static class Builder {
